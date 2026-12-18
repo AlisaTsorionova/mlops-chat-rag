@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!nimbus/
+!data/
+!conf/
+!tests/
+!prompts/

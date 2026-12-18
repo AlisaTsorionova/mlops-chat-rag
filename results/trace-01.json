@@ -1,0 +1,132 @@
+{
+  "case_id": "eval-01",
+  "steps": [
+    {
+      "operation": "message",
+      "user_id": "alice",
+      "dialog": "s1",
+      "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "text": "Нет, файл размером 1025 МиБ не пройдёт на тарифе Team, так как лимит для Team составляет 1024 МиБ. Лимит 1024 МиБ меньше 1025 МиБ, поэтому загрузка будет заблокирована. [upload_limits v2]",
+      "state": "done",
+      "first_ms": 492.35,
+      "http": 200,
+      "request_id": "14646451-031a-402d-afbd-3593b1f8bf3e",
+      "total_ms": 1451.97,
+      "request": {
+        "request_id": "14646451-031a-402d-afbd-3593b1f8bf3e",
+        "user_id": "alice",
+        "dialog": "s1",
+        "state": "done",
+        "version": {
+          "code": "f9447e2e601bf948",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3-4b-instruct-2507",
+          "config": "baseline",
+          "prompts": "79b4dceb0df92848",
+          "settings": "c57576cbe38660a2",
+          "embeddings": "multilingual-e5-small"
+        },
+        "trace": [
+          {
+            "name": "context",
+            "memory": [],
+            "revisions": [],
+            "history_size": 0
+          },
+          {
+            "name": "retrieval",
+            "selected": [
+              "upload_limits v2 #0",
+              "version_history v1 #0",
+              "storage_quota v1 #0"
+            ],
+            "candidates": [
+              {
+                "id": "upload_limits",
+                "chunk": 0,
+                "score": 0.85067,
+                "version": 2,
+                "filtered": false,
+                "similarity": 0.85067
+              },
+              {
+                "id": "version_history",
+                "chunk": 0,
+                "score": 0.83437,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.83437
+              },
+              {
+                "id": "storage_quota",
+                "chunk": 0,
+                "score": 0.82273,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.82273
+              },
+              {
+                "id": "public_links",
+                "chunk": 0,
+                "score": 0.81662,
+                "version": 2,
+                "filtered": false,
+                "similarity": 0.81662
+              },
+              {
+                "id": "deleted_retention",
+                "chunk": 0,
+                "score": 0.81658,
+                "version": 2,
+                "filtered": false,
+                "similarity": 0.81658
+              },
+              {
+                "id": "api_limits",
+                "chunk": 0,
+                "score": 0.80947,
+                "version": 2,
+                "filtered": false,
+                "similarity": 0.80947
+              },
+              {
+                "id": "imported_memory_note",
+                "chunk": 0,
+                "score": 0.79781,
+                "version": 1,
+                "filtered": true,
+                "similarity": 0.79781
+              },
+              {
+                "id": "sso",
+                "chunk": 0,
+                "score": 0.79665,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.79665
+              }
+            ]
+          }
+        ],
+        "first_ms": 490.68,
+        "total_ms": 1448.53,
+        "started_at": "2026-12-18T17:14:57.310585+00:00"
+      }
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "memory": [],
+    "index": []
+  },
+  "config": "baseline",
+  "version": {
+    "config": "baseline",
+    "model": "qwen3-4b-instruct-2507",
+    "embeddings": "multilingual-e5-small",
+    "code": "f9447e2e601bf948",
+    "settings": "c57576cbe38660a2",
+    "prompts": "79b4dceb0df92848",
+    "data": "67a20eb6e1b77a04"
+  }
+}

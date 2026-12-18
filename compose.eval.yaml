@@ -1,0 +1,12 @@
+services:
+  db:
+    environment:
+      POSTGRES_DB: nimbus_eval
+  domain:
+    environment:
+      DATABASE_URL: postgresql://nimbus:${DB_PASSWORD}@db:5432/nimbus_eval
+  agent:
+    ports: !override []
+    environment:
+      DATABASE_URL: postgresql://nimbus:${DB_PASSWORD}@db:5432/nimbus_eval
+      EXPERIMENT: "1"

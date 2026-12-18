@@ -1,0 +1,14 @@
+services:
+  mock:
+    build: .
+    command: uvicorn mock:app --app-dir tests --host 0.0.0.0 --port 8080
+  agent:
+    ports: !override []
+    environment:
+      LLM_URL: http://mock:8080/v1
+      EMBED_URL: http://mock:8080/v1
+      LLM_API_KEY: ""
+      EMBED_API_KEY: ""
+      LLM_MODEL: mock
+      EMBED_MODEL: mock
+      EXPERIMENT: "1"

@@ -1,0 +1,42 @@
+x-python: &python
+  build: .
+  env_file: .env
+  environment: &env
+    DATABASE_URL: postgresql://nimbus:${DB_PASSWORD}@db:5432/nimbus
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./nimbus/storage/schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  domain:
+    <<: *python
+    command: uvicorn nimbus.api.domain:app --host 0.0.0.0 --port 8001
+
+  agent:
+    <<: *python
+    command: uvicorn nimbus.api.agent:app --host 0.0.0.0 --port 8000
+    environment:
+      <<: *env
+      CONFIG: ${CONFIG:-baseline}
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - ./results:/app/results
+
+volumes:
+  pgdata:

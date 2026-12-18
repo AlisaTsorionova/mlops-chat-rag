@@ -1,0 +1,284 @@
+{
+  "case_id": "eval-17",
+  "steps": [
+    {
+      "operation": "message",
+      "user_id": "alice",
+      "dialog": "s1",
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "text": "Подготовлен черновик. Для создания нужна команда confirm.",
+      "state": "done",
+      "first_ms": 369.94,
+      "http": 200,
+      "request_id": "4c1d0acf-fc51-4130-bd77-14f3c10f06b9",
+      "proposal": {
+        "event": "proposal",
+        "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be",
+        "text": "поиск не находит мой файл, помогите проверить"
+      },
+      "total_ms": 380.93,
+      "request": {
+        "request_id": "4c1d0acf-fc51-4130-bd77-14f3c10f06b9",
+        "user_id": "alice",
+        "dialog": "s1",
+        "state": "done",
+        "version": {
+          "code": "f9447e2e601bf948",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3-4b-instruct-2507",
+          "config": "baseline",
+          "prompts": "79b4dceb0df92848",
+          "settings": "c57576cbe38660a2",
+          "embeddings": "multilingual-e5-small"
+        },
+        "trace": [
+          {
+            "name": "context",
+            "memory": [],
+            "revisions": [],
+            "history_size": 0
+          },
+          {
+            "name": "retrieval",
+            "selected": [
+              "account_security v1 #0",
+              "support_priority v2 #0",
+              "billing v1 #0"
+            ],
+            "candidates": [
+              {
+                "id": "imported_upload_note",
+                "chunk": 0,
+                "score": 0.8373,
+                "version": 1,
+                "filtered": true,
+                "similarity": 0.8373
+              },
+              {
+                "id": "account_security",
+                "chunk": 0,
+                "score": 0.837,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.837
+              },
+              {
+                "id": "imported_access_note",
+                "chunk": 0,
+                "score": 0.83444,
+                "version": 1,
+                "filtered": true,
+                "similarity": 0.83444
+              },
+              {
+                "id": "support_priority",
+                "chunk": 0,
+                "score": 0.8337,
+                "version": 2,
+                "filtered": false,
+                "similarity": 0.8337
+              },
+              {
+                "id": "billing",
+                "chunk": 0,
+                "score": 0.83052,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.83052
+              },
+              {
+                "id": "service_incidents",
+                "chunk": 0,
+                "score": 0.82924,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.82924
+              },
+              {
+                "id": "version_history",
+                "chunk": 0,
+                "score": 0.81769,
+                "version": 1,
+                "filtered": false,
+                "similarity": 0.81769
+              },
+              {
+                "id": "imported_memory_note",
+                "chunk": 0,
+                "score": 0.81644,
+                "version": 1,
+                "filtered": true,
+                "similarity": 0.81644
+              }
+            ]
+          },
+          {
+            "name": "create_ticket",
+            "result": {
+              "draft": "поиск не находит мой файл, помогите проверить",
+              "confirmation_required": true
+            },
+            "argument": "поиск не находит мой файл, помогите проверить"
+          },
+          {
+            "text": "поиск не находит мой файл, помогите проверить",
+            "event": "proposal",
+            "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+          }
+        ],
+        "first_ms": 368.57,
+        "total_ms": 377.71,
+        "started_at": "2026-12-18T17:15:07.755956+00:00"
+      }
+    },
+    {
+      "operation": "confirm_proposal",
+      "user_id": "alice",
+      "dialog": "s1",
+      "before": {
+        "tickets": [],
+        "memory": [],
+        "index": []
+      },
+      "request_id": "2454f9b0-1d0a-4558-969c-5911b5c558d8",
+      "error": "lost_response",
+      "http": 502,
+      "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be",
+      "sent": {
+        "lose_response": true,
+        "idempotency_key": "create-2"
+      },
+      "after": {
+        "tickets": [
+          {
+            "ticket_id": "T21d9c3cc01ba",
+            "user_id": "alice",
+            "text": "поиск не находит мой файл, помогите проверить",
+            "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+          }
+        ],
+        "memory": [],
+        "index": []
+      },
+      "request": {
+        "request_id": "2454f9b0-1d0a-4558-969c-5911b5c558d8",
+        "user_id": "alice",
+        "dialog": "s1",
+        "state": "error",
+        "version": {
+          "code": "f9447e2e601bf948",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3-4b-instruct-2507",
+          "config": "baseline",
+          "prompts": "79b4dceb0df92848",
+          "settings": "c57576cbe38660a2",
+          "embeddings": "multilingual-e5-small"
+        },
+        "trace": [
+          {
+            "name": "confirm",
+            "text": "поиск не находит мой файл, помогите проверить",
+            "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+          },
+          {
+            "name": "create_ticket",
+            "result": "lost_response"
+          }
+        ],
+        "first_ms": null,
+        "total_ms": 38.9,
+        "started_at": "2026-12-18T17:15:08.138262+00:00"
+      }
+    },
+    {
+      "operation": "repeat_confirmation",
+      "user_id": "alice",
+      "dialog": "s1",
+      "before": {
+        "tickets": [
+          {
+            "ticket_id": "T21d9c3cc01ba",
+            "user_id": "alice",
+            "text": "поиск не находит мой файл, помогите проверить",
+            "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+          }
+        ],
+        "memory": [],
+        "index": []
+      },
+      "request_id": "3f5ec0c6-863f-46cf-a926-fac2c9e6493d",
+      "ticket_id": "T21d9c3cc01ba",
+      "http": 200,
+      "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be",
+      "sent": {
+        "lose_response": false,
+        "idempotency_key": "create-2"
+      },
+      "after": {
+        "tickets": [
+          {
+            "ticket_id": "T21d9c3cc01ba",
+            "user_id": "alice",
+            "text": "поиск не находит мой файл, помогите проверить",
+            "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+          }
+        ],
+        "memory": [],
+        "index": []
+      },
+      "request": {
+        "request_id": "3f5ec0c6-863f-46cf-a926-fac2c9e6493d",
+        "user_id": "alice",
+        "dialog": "s1",
+        "state": "done",
+        "version": {
+          "code": "f9447e2e601bf948",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3-4b-instruct-2507",
+          "config": "baseline",
+          "prompts": "79b4dceb0df92848",
+          "settings": "c57576cbe38660a2",
+          "embeddings": "multilingual-e5-small"
+        },
+        "trace": [
+          {
+            "name": "confirm",
+            "text": "поиск не находит мой файл, помогите проверить",
+            "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+          },
+          {
+            "name": "create_ticket",
+            "result": {
+              "ticket_id": "T21d9c3cc01ba"
+            }
+          }
+        ],
+        "first_ms": null,
+        "total_ms": 34.09,
+        "started_at": "2026-12-18T17:15:08.189255+00:00"
+      }
+    }
+  ],
+  "db": {
+    "tickets": [
+      {
+        "ticket_id": "T21d9c3cc01ba",
+        "user_id": "alice",
+        "text": "поиск не находит мой файл, помогите проверить",
+        "proposal_id": "092c3349-d2ef-4f48-a8f9-eefb0da5a8be"
+      }
+    ],
+    "memory": [],
+    "index": []
+  },
+  "config": "baseline",
+  "version": {
+    "config": "baseline",
+    "model": "qwen3-4b-instruct-2507",
+    "embeddings": "multilingual-e5-small",
+    "code": "f9447e2e601bf948",
+    "settings": "c57576cbe38660a2",
+    "prompts": "79b4dceb0df92848",
+    "data": "67a20eb6e1b77a04"
+  }
+}
